@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1118">
+  <title>Minha TV</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <h1>Minha TV</h1>
+        <span class="badge" id="source-badge">Sem canais carregados</span>
+      </div>
+      <div class="clock"><small>Agora</small><span id="clock">--:--</span></div>
+    </header>
+
+    <div class="banner" id="banner" role="status" hidden></div>
+
+    <section class="stage" aria-label="No ar agora">
+      <div class="main-col">
+        <div class="screen">
+          <div id="player"></div>
+          <div class="overlay" id="overlay">
+            <p class="eyebrow-w" id="ov-eyebrow">No ar agora</p>
+            <h2 id="ov-title">Carregue seus canais para montar a grade</h2>
+            <p class="ov-ch" id="ov-ch"></p>
+            <button class="btn-primary" id="power" type="button" disabled>Ligar a TV</button>
+          </div>
+        </div>
+        <div class="nowbar" id="nowbar" hidden>
+          <div class="nowbar-top">
+            <span class="tag-live" id="n-tag">NO AR</span>
+            <span class="n-ch" id="n-ch"></span>
+            <button class="btn" id="golive" type="button" hidden>Voltar ao vivo</button>
+          </div>
+          <h2 id="n-title"></h2>
+          <div class="meter"><i id="n-bar"></i></div>
+          <div class="times"><span id="n-pos"></span><span id="n-end"></span></div>
+        </div>
+      </div>
+
+      <aside class="next" aria-label="A seguir">
+        <p class="eyebrow">A seguir</p>
+        <div class="when" id="nx-when">--:--</div>
+        <h3 id="nx-title">Nada na programação</h3>
+        <div class="meta" id="nx-meta"></div>
+        <ul id="nx-more"></ul>
+      </aside>
+    </section>
+
+    <div class="body">
+      <section aria-labelledby="g-h">
+        <div class="panel-head"><h2 id="g-h">Grade de hoje</h2><span class="note">Toque em um programa para assistir desde o início</span></div>
+        <ul class="guide" id="guide"></ul>
+      </section>
+      <section aria-labelledby="r-h">
+        <div class="panel-head"><h2 id="r-h">Mais assistidos</h2><span class="note">Define a ordem e o tempo de tela</span></div>
+        <ol class="rank" id="rank"></ol>
+      </section>
+    </div>
+
+    <details class="setup" id="setup">
+      <summary>Canais e histórico</summary>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Carregar seus canais</h3>
+          <p>Entre com o Google para ler suas inscrições e os vídeos recentes de cada canal. O app só pede permissão de leitura.</p>
+          <button class="btn-primary" id="btn-load" type="button">Entrar com Google e carregar canais</button>
+        </div>
+        <div class="step">
+          <h3>2. Importar o histórico (opcional)</h3>
+          <p>Envie o arquivo de histórico de visualização do Google Takeout, em JSON. Ele define quais canais você mais assiste.</p>
+          <div class="inline">
+            <label for="win">Considerar</label>
+            <select id="win">
+              <option value="90">últimos 90 dias</option>
+              <option value="180" selected>últimos 180 dias</option>
+              <option value="365">último ano</option>
+              <option value="0">todo o histórico</option>
+            </select>
+            <input type="file" id="file" accept=".json,application/json" aria-label="Arquivo de histórico em JSON">
+          </div>
+        </div>
+        <div class="step">
+          <h3>3. Manutenção</h3>
+          <p>O app também aprende com o que você assiste aqui. A grade do dia fica guardada para não mudar sozinha.</p>
+          <div class="inline">
+            <button class="btn" id="btn-rebuild" type="button">Refazer a grade de hoje</button>
+            <button class="btn" id="btn-clear" type="button">Apagar dados do app</button>
+          </div>
+        </div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </details>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
