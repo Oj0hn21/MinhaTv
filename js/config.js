@@ -1,7 +1,7 @@
 // Configuração do Minha TV.
 // Cole aqui o ID de cliente OAuth criado no Google Cloud Console (veja o README, passo 2).
 export const CONFIG = {
-  CLIENT_ID: "621584536442-ch6frgfup0a455po7uk36mft84jlhrid.apps.googleusercontent.com",
+  CLIENT_ID: "621584536442-suei7qnknp5af7kqg9c6p87frfaq6a1c.apps.googleusercontent.com",
 
   // Quantos canais entram na grade (os de maior pontuação). Cada canal custa ~1 unidade de cota.
   MAX_CHANNELS: 40,
